@@ -1,15 +1,28 @@
-📦 Componentes Principais <br>
-🟣 Entrada do Sistema
-* Usuários → API Gateway REST
-* Lambda "Pré Validação"
-   ↳ Envia para SQS FIFO: Pedidos
+## 📦 Componentes Principais <br>
+🔵 **Entrada 1 — Frontend (tempo real)**
+1. API Gateway (REST) recebe pedido
+2. Lambda de Pré-Validação valida estrutura básica
+3. Envia para a SQS FIFO: Pedidos (mantém ordem)
+4. Lambda de Validação Profunda consome da fila
+5. Se ok, publica no EventBridge (Custom Bus)
+6. EventBridge direciona eventos para filas específicas (ex: Altera Pedido, Cancela Pedido)
+7. Outras Lambdas processam e armazenam no DynamoDB principal
+
+🟢 **Entrada 2 — S3 (lote/batch)**
+1. Arquivos JSON são enviados para um bucket S3
+2. Um evento dispara a Lambda de Validação de Lote.
+3. Lambda:
+* ✅ Valida os dados
+* 🟥 Em caso de erro: envia para SNS (notificação)
+* 📥 Se OK:
+    * Grava o histórico no DynamoDB Histórico
+    * Envia para a mesma SQS FIFO de pedidos (seguindo o mesmo fluxo da entrada 1)
 
 ***
 
 📥 Fila Principal
 * SQS FIFO: Pedidos
   * com DLQ (SQS DLQ FIFO: Pedidos)
-* Lambda: Validação de Arquivos (duas instâncias no diagrama, talvez apenas visualmente)
 * Lambda envia para EventBridge
 
 ***
@@ -27,20 +40,6 @@
 🗃️ Persistência
 * Lambda final insere no:
   * DynamoDB (pedido)
-  * DynamoDB (arquivo histórico)
-
-***
-
-🧾 Fluxo de Arquivo
-* Bucket S3: Data Lake
-  * Notificação envia para:
-    * SQS: Arquivos JSON (com DLQ)
-    * Lambda: Validação de Arquivos
-      * Envia para:
-        * SNS: Notificação de Erro
-        * DynamoDB
-        * S3
-
 
 ***
 
