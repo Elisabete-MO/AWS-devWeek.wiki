@@ -44,14 +44,12 @@
 
 ***
 
-<h2 data-start="655" data-end="720" class="">🧱 CloudFormation vs AWS CDK – Qual é melhor pra você começar?</h2>
-<div class="_tableContainer_16hzy_1"><div tabindex="-1" class="_tableWrapper_16hzy_14 group flex w-fit flex-col-reverse">
-Comparativo | CloudFormation (YAML/JSON) | AWS CDK (TypeScript/Python)
--- | -- | --
-🧠 Curva de aprendizado | Baixa (é só YAML) | Média (exige linguagem de programação)
-🧰 Complexidade inicial | Mais simples | Mais poderoso, mas mais complexo
-🔄 Reutilização / Modularização | Limitada | Excelente
-🧪 Testes / Incrementos | Sim | Sim
-🧩 Integra com GitHub Actions facilmente | Sim | Sim
+## 🧱 CloudFormation vs AWS CDK – Qual é melhor pra você começar?
 
-</div></div>
+Comparativo | CloudFormation (YAML/JSON) | AWS CDK (TypeScript/Python)
+--- | :---: | :---:
+🧠 **Curva de aprendizado** | Baixa (é só YAML) | Média (exige linguagem de programação)
+🧰 **Complexidade inicial** | Mais simples | Mais poderoso, mas mais complexo
+🔄 **Reutilização / Modularização** | Limitada | Excelente
+🧪 **Testes / Incrementos** | Sim | Sim
+🧩 **Integra com GitHub Actions facilmente** | Sim | Sim
